@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECH AREEBA — Areeba Fatima | Video Editor Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07070A',
+            surface: '#111117',
+            card: '#16161F',
+            accent: '#8B5CF6',
+            accentGlow: '#A78BFA',
+            whatsapp: '#25D366',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #07070A;
+      color: #F4F4F6;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: rgba(17, 17, 23, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(24, 24, 34, 0.9), rgba(14, 14, 20, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(139, 92, 246, 0.5);
+      box-shadow: 0 20px 40px -15px rgba(139, 92, 246, 0.25);
+    }
+    .viral-card {
+      background: linear-gradient(145deg, rgba(36, 24, 14, 0.92), rgba(18, 14, 22, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 12px 32px -12px rgba(245, 158, 11, 0.25);
+    }
+    .viral-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 22px 44px -14px rgba(245, 158, 11, 0.38);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.22) 0%, rgba(59, 130, 246, 0.08) 35%, rgba(7, 7, 10, 0) 70%);
+    }
+    .text-gradient {
+      background: linear-gradient(to right, #FFFFFF 20%, #C4B5FD 60%, #8B5CF6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-gradient {
+      background: linear-gradient(90deg, #FDE68A 0%, #F59E0B 50%, #FBBF24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #07070A; }
+    ::-webkit-scrollbar-thumb { background: #272735; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8B5CF6; }
+
+    @keyframes waRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .wa-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #25D366;
+      z-index: -1;
+      animation: waRing 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violet-500 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 glass border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/30 group-hover:scale-105 transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="font-display font-bold text-sm sm:text-xl tracking-tight text-white block leading-none truncate">TECH AREEBA</span>
+          <span class="text-[9px] sm:text-[11px] text-zinc-400 tracking-widest uppercase block mt-0.5 truncate">Areeba Fatima</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#work" class="hover:text-white transition">Portfolio</a>
+        <a href="#long-form" class="hover:text-white transition">Long-Form</a>
+        <a href="#short-form" class="hover:text-white transition">Short-Form</a>
+        <a href="#invitations" class="hover:text-white transition">Online Invitations</a>
+        <a href="#contact" class="hover:text-white transition">Book an Edit</a>
+      </nav>
+
+      <div class="flex items-center shrink-0">
+        <a href="https://wa.me/917355430887?text=Hi%20Areeba%20(TECH%20AREEBA)!%20I%20checked%20out%20your%20video%20editing%20portfolio%20and%20would%20love%20to%20discuss%20a%20project." target="_blank" rel="noopener"
+           class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-whatsapp hover:bg-emerald-400 text-zinc-950 font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition transform hover:-translate-y-0.5 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.49 0 .16 5.32.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.74 1.46h.01c6.58 0 11.92-5.33 11.92-11.9a11.83 11.83 0 00-3.48-8.42zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+          <span>WhatsApp Me</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 hero-gradient overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-medium text-violet-300 mb-6 border border-violet-500/25">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>Available for Freelance & Retainer Projects</span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.12]">
+        Editing Stories That <span class="text-gradient">Hook, Retain & Convert.</span>
+      </h1>
+
+      <p class="mt-6 text-base sm:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+        Hi, I'm <strong class="text-white font-semibold">Areeba Fatima</strong> (<strong class="text-violet-300 font-semibold">TECH AREEBA</strong>) — crafting high-retention <span class="text-zinc-200 font-medium">Long-Form YouTube Videos</span>, scroll-stopping <span class="text-zinc-200 font-medium">Short-Form Reels</span>, and bespoke <span class="text-zinc-200 font-medium">Online E-Invitations</span>.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://wa.me/917355430887?text=Hi%20Areeba%20(TECH%20AREEBA)!%20I%20checked%20out%20your%20video%20editing%20portfolio%20and%20would%20love%20to%20discuss%20a%20project." target="_blank" rel="noopener"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-whatsapp hover:bg-emerald-400 text-zinc-950 font-bold text-base shadow-xl shadow-emerald-500/25 transition transform hover:-translate-y-0.5">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.49 0 .16 5.32.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.74 1.46h.01c6.58 0 11.92-5.33 11.92-11.9a11.83 11.83 0 00-3.48-8.42zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+          <span>Start a Project on WhatsApp</span>
+        </a>
+        <a href="#work"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl glass hover:bg-white/10 text-white font-semibold text-base transition">
+          <span>Watch My Edits</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Proof Bar -->
+      <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="glass rounded-2xl p-4 sm:p-5 border border-amber-500/25">
+          <div class="font-display text-2xl sm:text-3xl font-bold gold-gradient">50K+</div>
+          <div class="text-xs text-zinc-400 mt-1">Views on Single YouTube Edit</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div class="font-display text-2xl sm:text-3xl font-bold text-white">15</div>
+          <div class="text-xs text-zinc-400 mt-1">Featured Portfolio Edits</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div class="font-display text-2xl sm:text-3xl font-bold text-violet-400">3 Formats</div>
+          <div class="text-xs text-zinc-400 mt-1">Long, Short & E-Invitations</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-400">24–48h</div>
+          <div class="text-xs text-zinc-400 mt-1">Fast Turnaround Delivery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Showcase Section -->
+  <section id="work" class="py-16 sm:py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-violet-400">Selected Works</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Featured Video Edits</h2>
+          <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-xl">Click any project card to watch the edit directly inside this page or request a similar style on WhatsApp.</p>
+        </div>
+
+        <div class="inline-flex flex-wrap p-1.5 rounded-2xl glass self-start md:self-auto gap-1" role="tablist">
+          <button onclick="setFilter('all')" id="tab-all" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-violet-600 text-white shadow-md">
+            All (15)
+          </button>
+          <button onclick="setFilter('long')" id="tab-long" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition">
+            Long-Form (5)
+          </button>
+          <button onclick="setFilter('short')" id="tab-short" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition">
+            Short-Form (7)
+          </button>
+          <button onclick="setFilter('invite')" id="tab-invite" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition">
+            Online Invitations (3)
+          </button>
+        </div>
+      </div>
+
+      <!-- LONG-FORM SECTION -->
+      <div id="long-form" class="mb-20">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Long-Form Edits</h3>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/5 text-zinc-400 border border-white/10">16:9 Widescreen</span>
+          </div>
+          <span class="text-xs text-zinc-500 hidden sm:inline">YouTube • Documentaries • Deep-Dives</span>
+        </div>
+
+        <div id="long-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+
+      <!-- SHORT-FORM SECTION -->
+      <div id="short-form" class="mb-20">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Short-Form Edits</h3>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/5 text-zinc-400 border border-white/10">9:16 Vertical</span>
+          </div>
+          <span class="text-xs text-zinc-500 hidden sm:inline">Reels • YouTube Shorts • High-Retention Hooks</span>
+        </div>
+
+        <div id="short-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+      </div>
+
+      <!-- ONLINE INVITATIONS SECTION -->
+      <div id="invitations">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Online Invitations</h3>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">E-Invitation Cards</span>
+          </div>
+          <span class="text-xs text-zinc-500 hidden sm:inline">Animated Wedding • Event • Digital Invites</span>
+        </div>
+
+        <div id="invite-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-7 max-w-4xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct WhatsApp Project Brief Builder -->
+  <section id="contact" class="py-16 sm:py-24 border-t border-white/5 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-12 border border-violet-500/20 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 items-center relative z-10">
+          <div class="lg:col-span-2 space-y-4">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Direct WhatsApp Booking
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+              Ready to Level Up Your Content?
+            </h2>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Select your video format or e-invitation style below and send me a ready-made brief directly on WhatsApp. No long forms or waiting days for an email reply.
+            </p>
+            <div class="pt-2 space-y-2.5 text-xs text-zinc-300">
+              <div class="flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                <span>Long-Form YouTube & Retention Storytelling</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                <span>High-Retention Reels & YouTube Shorts</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                <span>Custom Animated Online E-Invitations</span>
+              </div>
+            </div>
+          </div>
+
+          <form onsubmit="sendBriefToWhatsApp(event)" class="lg:col-span-3 space-y-4 bg-black/30 p-5 sm:p-7 rounded-2xl border border-white/5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Your Name / Channel</label>
+                <input type="text" id="client-name" required placeholder="e.g., Rahul / Tech Studio"
+                       class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Project Format</label>
+                <select id="edit-format"
+                        class="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white focus:outline-none focus:border-violet-500">
+                  <option value="Long-Form YouTube Video (16:9)">Long-Form YouTube Video (16:9)</option>
+                  <option value="Short-Form Reels / Shorts (9:16)">Short-Form Reels / Shorts (9:16)</option>
+                  <option value="Online E-Invitation Card Video">Online E-Invitation Card Video</option>
+                  <option value="Monthly Content Package (Long + Short)">Monthly Package (Long + Short)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-zinc-400 mb-1.5">Project Details / Raw Footage Info</label>
+              <textarea id="project-notes" rows="3" placeholder="Tell me about your video length, event date (for invites), or reference style..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="w-full py-3.5 px-6 rounded-xl bg-whatsapp hover:bg-emerald-400 text-zinc-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.49 0 .16 5.32.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.74 1.46h.01c6.58 0 11.92-5.33 11.92-11.9a11.83 11.83 0 00-3.48-8.42zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+              <span>Send Brief & Chat on WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 border-t border-white/5 text-center sm:text-left">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-display font-bold text-white">TECH AREEBA</span>
+        <span class="text-zinc-500 text-xs ml-2">© 2026 Areeba Fatima. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-6 text-xs text-zinc-400">
+        <a href="#long-form" class="hover:text-white transition">Long-Form</a>
+        <a href="#short-form" class="hover:text-white transition">Short-Form</a>
+        <a href="#invitations" class="hover:text-white transition">Online Invitations</a>
+        <a href="https://wa.me/917355430887?text=Hi%20Areeba%20(TECH%20AREEBA)!%20I%20checked%20out%20your%20video%20editing%20portfolio%20and%20would%20love%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="text-emerald-400 hover:underline font-medium">WhatsApp Direct</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Sticky WhatsApp Button -->
+  <a href="https://wa.me/917355430887?text=Hi%20Areeba%20(TECH%20AREEBA)!%20I%20checked%20out%20your%20video%20editing%20portfolio%20and%20would%20love%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+     class="fixed bottom-6 right-6 z-40 wa-pulse flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-whatsapp hover:bg-emerald-400 text-zinc-950 font-bold text-sm shadow-2xl shadow-emerald-500/40 transition transform hover:scale-105">
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.49 0 .16 5.32.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.74 1.46h.01c6.58 0 11.92-5.33 11.92-11.9a11.83 11.83 0 00-3.48-8.42zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+    <span class="hidden sm:inline">Chat on WhatsApp</span>
+  </a>
+
+  <!-- Video Preview Modal -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-card w-full max-w-4xl rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modal-badge" class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Long-Form Edit</span>
+            <span id="modal-milestone" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">50K+ Views on YouTube</span>
+          </div>
+          <h3 id="modal-title" class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">Project Title</h3>
+        </div>
+        <button onclick="closeVideoModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-300 hover:text-white transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Local file:// warning banner -->
+      <div id="local-file-notice" class="hidden px-6 py-2.5 bg-amber-500/15 border-b border-amber-500/25 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
+        <span>YouTube blocks inline players when opened from local storage. Once hosted online (GitHub Pages / Netlify), it plays directly here.</span>
+        <a id="modal-yt-direct-top" href="#" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg bg-amber-400 text-zinc-950 font-bold hover:bg-amber-300 transition">Watch on YouTube</a>
+      </div>
+
+      <div id="modal-player-wrap" class="bg-black flex items-center justify-center"></div>
+
+      <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-zinc-950/70">
+        <div>
+          <p id="modal-desc" class="text-sm text-zinc-300">Project description and workflow highlights.</p>
+          <div id="modal-tags" class="flex flex-wrap gap-2 mt-2.5"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a id="modal-external-btn" href="#" target="_blank" rel="noopener"
+             class="hidden inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition">
+            <span>Open on YouTube</span>
+          </a>
+          <a id="modal-wa-btn" href="#" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-whatsapp hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.49 0 .16 5.32.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.74 1.46h.01c6.58 0 11.92-5.33 11.92-11.9a11.83 11.83 0 00-3.48-8.42zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+            <span>Book a Similar Edit</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PORTFOLIO_CONFIG = {
+      whatsappNumber: "917355430887",
+      projects: [
+        // LONG-FORM VIDEOS (5)
+        {
+          id: "lf-1",
+          type: "long",
+          title: "Long-Form Edit #01 — Engaging Narrative Cut",
+          client: "YouTube Production",
+          duration: "16:9 HD",
+          views: "Featured",
+          highlight: false,
+          videoUrl: "https://drive.google.com/file/d/1Rxh6WC07Rg9DSYLD5rA-_tu_OJg0V4M2/view?usp=drive_link",
+          description: "Structured long-form storytelling with crisp pacing, clean transitions, motion callouts, and balanced sound design.",
+          tags: ["Long-Form", "Story Pacing", "Sound Design"]
+        },
+        {
+          id: "lf-2",
+          type: "long",
+          title: "Long-Form Edit #02 — Retention-Focused Documentary",
+          client: "Creator Feature",
+          duration: "16:9 HD",
+          views: "Featured",
+          highlight: false,
+          videoUrl: "https://drive.google.com/file/d/1UG2Rn61BZNZyU9D76lxIAbOIUn_A9rYV/view?usp=drive_link",
+          description: "High-retention long-form episode engineered with dynamic B-roll layering, chapter hooks, and visual polish.",
+          tags: ["B-Roll Layering", "Retention Edit", "Color Polish"]
+        },
+        {
+          id: "lf-3",
+          type: "long",
+          title: "Long-Form Edit #03 — Viral YouTube Showcase (50K+ Views)",
+          client: "YouTube Hit",
+          duration: "16:9 YouTube",
+          views: "50K+ Views on YouTube",
+          highlight: true,
+          videoUrl: "https://youtu.be/XK-19QbvsQw?si=NV8CBOD7uHuuXW56",
+          description: "Crossed 50,000+ organic views on YouTube — crafted with a gripping opening hook, tight narrative rhythm, and clean visual graphics.",
+          tags: ["50K+ Views", "YouTube", "Viral Pacing"]
+        },
+        {
+          id: "lf-4",
+          type: "long",
+          title: "Long-Form Edit #04 — YouTube Deep-Dive Episode",
+          client: "YouTube Production",
+          duration: "16:9 YouTube",
+          views: "YouTube Release",
+          highlight: false,
+          videoUrl: "https://youtu.be/9kInn9F2avU?si=xysQ7vLunGXUFnwz",
+          description: "Full-length YouTube production featuring clean visual hierarchy, engaging motion graphics, and audience-focused pacing.",
+          tags: ["YouTube", "Motion Graphics", "Storytelling"]
+        },
+        {
+          id: "lf-5",
+          type: "long",
+          title: "Long-Form Edit #05 — Latest Full-Length Feature",
+          client: "Featured Release",
+          duration: "16:9 HD",
+          views: "Latest Release",
+          highlight: false,
+          videoUrl: "https://drive.google.com/file/d/1nODm4JS9JKbIS6e2tGmkDPi1WxjPYzXR/view?usp=drive_link",
+          description: "Newest long-form edit blending crisp narrative structure, smooth transitions, and immersive audio mixing.",
+          tags: ["Latest Edit", "Long-Form", "Clean Cut"]
+        },
+
+        // SHORT-FORM VIDEOS (7)
+        {
+          id: "sf-1",
+          type: "short",
+          title: "Short-Form Edit #01 — Scroll-Stopping Hook",
+          client: "Reels / Shorts",
+          duration: "9:16 Vertical",
+          views: "Reel #01",
+          videoUrl: "https://drive.google.com/file/d/1WNOjGasMEeFxBKNWjgaooYEMFekFmtpj/view?usp=drive_link",
+          description: "Fast-paced vertical edit with punchy first-second hook, animated captions, and crisp sound effects.",
+          tags: ["9:16 Vertical", "Animated Captions", "Hook"]
+        },
+        {
+          id: "sf-2",
+          type: "short",
+          title: "Short-Form Edit #02 — Dynamic Motion & Cuts",
+          client: "Reels / Shorts",
+          duration: "9:16 Vertical",
+          views: "Reel #02",
+          videoUrl: "https://drive.google.com/file/d/1SOd2iAGcPoSjJoo186v6Eq-0qU_hckQS/view?usp=drive_link",
+          description: "High-energy vertical cut designed to maximize watch-through rate and repeat plays.",
+          tags: ["High Retention", "Motion Graphics", "SFX"]
+        },
+        {
+          id: "sf-3",
+          type: "short",
+          title: "Short-Form Edit #03 — Visual Storytelling Reel",
+          client: "Reels / Shorts",
+          duration: "9:16 Vertical",
+          views: "Reel #03",
+          videoUrl: "https://drive.google.com/file/d/1xMP-r8qf_MkXEjtSXGRxyc2KtSrjrbYY/view?usp=drive_link",
+          description: "Clean vertical storytelling combining rhythmic beat cuts, B-roll overlays, and bold typography.",
+          tags: ["Beat Sync", "Typography", "Reels"]
+        },
+        {
+          id: "sf-4",
+          type: "short",
+          title: "Short-Form Edit #04 — High-Impact Creator Cut",
+          client: "Reels / Shorts",
+          duration: "9:16 Vertical",
+          views: "Reel #04",
+          videoUrl: "https://drive.google.com/file/d/1F_oaJtnJUNsPFgo3nV0RLw4b6Lo041ck/view?usp=drive_link",
+          description: "Crisp jump cuts, zoom framing, and layered audio cues tailored for Instagram Reels & YouTube Shorts.",
+          tags: ["Zoom Framing", "Jump Cuts", "Shorts"]
+        },
+        {
+          id: "sf-5",
+          type: "short",
+          title: "Short-Form Edit #05 — Engaging Promo & Value Clip",
+          client: "Reels / Shorts",
+          duration: "9:16 Vertical",
+          views: "Reel #05",
+          videoUrl: "https://drive.google.com/file/d/15uuwMqjIq88c_iXOl9xIERaHcjmExph_/view?usp=drive_link",
+          description: "Attention-grabbing vertical edit built for maximum clarity, retention, and audience engagement.",
+          tags: ["Viral Pacing", "Clean Captions", "Vertical"]
+        },
+        {
+          id: "sf-6",
+          type: "short",
+          title: "Short-Form Edit #06 — Smooth Transitions & Flow",
+          client: "Reels / Shorts",
+          duration: "9:16 Vertical",
+          views: "Reel #06",
+          videoUrl: "https://drive.google.com/file/d/1O6Dcfvd8NzhZqtH9jr3reBODB9fQbX5j/view?usp=drive_link",
+          description: "Seamless visual transitions paired with modern motion elements and clean color grading.",
+          tags: ["Transitions", "Color Grade", "Reels"]
+        },
+        {
+          id: "sf-7",
+          type: "short",
+          title: "Short-Form Edit #07 — Retention-Engineered Short",
+          client: "Reels / Shorts",
+          duration: "9:16 Vertical",
+          views: "Reel #07",
+          videoUrl: "https://drive.google.com/file/d/1we396Oq00JMWhG28ny4teYwu7ggG82ce/view?usp=drive_link",
+          description: "Tightly paced short-form piece optimized for mobile viewing with sharp visual emphasis.",
+          tags: ["Mobile First", "Retention", "Sound Design"]
+        },
+
+        // ONLINE INVITATIONS (3)
+        {
+          id: "inv-1",
+          type: "invite",
+          title: "Online E-Invitation #01 — Elegant Animated Card",
+          client: "Digital Invitation",
+          duration: "E-Invite Card",
+          views: "Invite #01",
+          videoUrl: "https://drive.google.com/file/d/1q1LMsOe5NCyebHbOJTweap4_Lw9dM60b/view?usp=drive_link",
+          description: "Custom animated digital e-invitation card with graceful motion typography, music sync, and WhatsApp-ready delivery.",
+          tags: ["E-Invitation", "Motion Typography", "Event Invite"]
+        },
+        {
+          id: "inv-2",
+          type: "invite",
+          title: "Online E-Invitation #02 — Festive & Celebration Invite",
+          client: "Digital Invitation",
+          duration: "E-Invite Card",
+          views: "Invite #02",
+          videoUrl: "https://drive.google.com/file/d/1vZRf-dn4goUVzmAWiMSHPOrlpFsXOUq5/view?usp=drive_link",
+          description: "Bespoke digital video invite crafted with smooth transitions, themed graphics, and warm celebratory styling.",
+          tags: ["Digital Card", "Celebration", "Custom Animation"]
+        },
+        {
+          id: "inv-3",
+          type: "invite",
+          title: "Online E-Invitation #03 — Modern Digital Event Card",
+          client: "Digital Invitation",
+          duration: "E-Invite Card",
+          views: "Invite #03",
+          videoUrl: "https://drive.google.com/file/d/1UxPUjC4HzUeGt8xz57HFARs2n_OXGImx/view?usp=drive_link",
+          description: "Shareable e-invitation video designed for effortless sharing on WhatsApp and social platforms.",
+          tags: ["WhatsApp Invite", "E-Card", "Visual Design"]
+        }
+      ]
+    };
+
+    function getDriveId(url) {
+      if (!url) return null;
+      const m = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m ? m[1] : null;
+    }
+
+    function getYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function buildWhatsAppUrl(message) {
+      const cleanNum = PORTFOLIO_CONFIG.whatsappNumber.replace(/[^0-9]/g, '');
+      return `https://wa.me/${cleanNum}?text=${encodeURIComponent(message)}`;
+    }
+
+    function renderCardVisual(p, index) {
+      const ytId = getYouTubeId(p.videoUrl);
+      const driveId = getDriveId(p.videoUrl);
+      const isLong = p.type === 'long';
+      const numLabel = String(index + 1).padStart(2, '0');
+
+      if (ytId) {
+        const ytThumb = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+        return `
+          <img src="${ytThumb}" alt="${p.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20"></div>
+        `;
+      }
+
+      if (driveId) {
+        const driveThumb = `https://drive.google.com/thumbnail?id=${driveId}&sz=w800`;
+        const fallbackGrad = isLong
+          ? 'from-violet-950 via-indigo-950 to-zinc-950'
+          : (p.type === 'invite' ? 'from-amber-950 via-rose-950 to-zinc-950' : 'from-emerald-950 via-violet-950 to-zinc-950');
+        const label = isLong ? 'LONG-FORM' : (p.type === 'invite' ? 'E-INVITE' : 'SHORT-FORM');
+        return `
+          <div class="w-full h-full bg-gradient-to-br ${fallbackGrad} flex flex-col items-center justify-center p-4 text-center relative">
+            <img src="${driveThumb}" alt="${p.title}" onerror="this.style.display='none'"
+                 class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+            <div class="relative z-10 pointer-events-none opacity-90">
+              <span class="font-display text-3xl sm:text-4xl font-bold text-white/20 tracking-tighter block">${numLabel}</span>
+              <span class="text-[10px] uppercase tracking-widest text-white/45 font-semibold">${label}</span>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+        `;
+      }
+
+      return `<div class="w-full h-full bg-zinc-900"></div>`;
+    }
+
+    function renderPortfolio() {
+      const longGrid = document.getElementById('long-grid');
+      const shortGrid = document.getElementById('short-grid');
+      const inviteGrid = document.getElementById('invite-grid');
+
+      const longProjects = PORTFOLIO_CONFIG.projects.filter(p => p.type === 'long');
+      const shortProjects = PORTFOLIO_CONFIG.projects.filter(p => p.type === 'short');
+      const inviteProjects = PORTFOLIO_CONFIG.projects.filter(p => p.type === 'invite');
+
+      longGrid.innerHTML = longProjects.map((p, idx) => {
+        const isViral = p.highlight;
+        return `
+        <article onclick="openVideoModal('${p.id}')" class="${isViral ? 'viral-card' : 'glass-card'} rounded-2xl overflow-hidden cursor-pointer group flex flex-col relative">
+          <div class="relative aspect-video bg-zinc-900 overflow-hidden">
+            ${renderCardVisual(p, idx)}
+            <div class="absolute inset-0 flex items-center justify-center z-10">
+              <div class="w-14 h-14 rounded-full ${isViral ? 'bg-amber-400 text-zinc-950 shadow-amber-500/50' : 'bg-violet-600/90 text-white shadow-violet-600/40'} flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                <svg class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg ${isViral ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 font-extrabold shadow-lg' : 'bg-black/75 backdrop-blur-md text-violet-300 font-semibold border border-white/10'} text-[11px]">
+              ${isViral ? '50K+ Views on YouTube' : p.views}
+            </span>
+            <span class="absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-[11px] font-medium text-zinc-200 border border-white/10">
+              ${p.duration}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs text-zinc-400 font-medium">${p.client}</div>
+                ${isViral ? '<span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Top Performing</span>' : ''}
+              </div>
+              <h4 class="font-display text-lg font-bold text-white mt-1 ${isViral ? 'group-hover:text-amber-300' : 'group-hover:text-violet-300'} transition">${p.title}</h4>
+              <p class="text-xs text-zinc-400 mt-2 line-clamp-2 leading-relaxed">${p.description}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-white/5">
+              ${p.tags.map(t => `<span class="text-[11px] px-2.5 py-0.5 rounded-md ${isViral ? 'bg-amber-500/15 text-amber-200 border border-amber-500/25' : 'bg-white/5 text-zinc-300'}">${t}</span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `}).join('');
+
+      shortGrid.innerHTML = shortProjects.map((p, idx) => `
+        <article onclick="openVideoModal('${p.id}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+          <div class="relative aspect-[9/16] bg-zinc-900 overflow-hidden">
+            ${renderCardVisual(p, idx)}
+            <div class="absolute inset-0 flex items-center justify-center z-10">
+              <div class="w-12 h-12 rounded-full bg-emerald-500/90 text-zinc-950 flex items-center justify-center shadow-lg shadow-emerald-500/30 group-hover:scale-110 transition">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <span class="absolute top-3 left-3 z-10 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[10px] font-semibold text-emerald-300 border border-white/10">
+              ${p.views}
+            </span>
+            <div class="absolute bottom-3 inset-x-3 z-10">
+              <h4 class="font-display text-sm sm:text-base font-bold text-white leading-snug drop-shadow">${p.title}</h4>
+              <span class="text-[11px] text-zinc-300 mt-0.5 block">${p.duration}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      inviteGrid.innerHTML = inviteProjects.map((p, idx) => `
+        <article onclick="openVideoModal('${p.id}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col border-amber-500/15 hover:border-amber-400/50">
+          <div class="relative aspect-[9/16] bg-zinc-900 overflow-hidden">
+            ${renderCardVisual(p, idx)}
+            <div class="absolute inset-0 flex items-center justify-center z-10">
+              <div class="w-12 h-12 rounded-full bg-amber-400 text-zinc-950 flex items-center justify-center shadow-lg shadow-amber-500/30 group-hover:scale-110 transition">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <span class="absolute top-3 left-3 z-10 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[10px] font-semibold text-amber-300 border border-amber-500/25">
+              ${p.views}
+            </span>
+            <div class="absolute bottom-3 inset-x-3 z-10">
+              <h4 class="font-display text-sm sm:text-base font-bold text-white leading-snug drop-shadow">${p.title}</h4>
+              <span class="text-[11px] text-amber-200/80 mt-0.5 block">${p.duration}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setFilter(filter) {
+      const longSec = document.getElementById('long-form');
+      const shortSec = document.getElementById('short-form');
+      const inviteSec = document.getElementById('invitations');
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-violet-600', 'text-white', 'shadow-md');
+        btn.classList.add('text-zinc-400');
+      });
+
+      const activeBtn = document.getElementById(`tab-${filter}`);
+      activeBtn.classList.add('bg-violet-600', 'text-white', 'shadow-md');
+      activeBtn.classList.remove('text-zinc-400');
+
+      longSec.style.display = (filter === 'all' || filter === 'long') ? 'block' : 'none';
+      shortSec.style.display = (filter === 'all' || filter === 'short') ? 'block' : 'none';
+      inviteSec.style.display = (filter === 'all' || filter === 'invite') ? 'block' : 'none';
+    }
+
+    function openVideoModal(id) {
+      const project = PORTFOLIO_CONFIG.projects.find(p => p.id === id);
+      if (!project) return;
+
+      const modal = document.getElementById('video-modal');
+      const playerWrap = document.getElementById('modal-player-wrap');
+      const badge = document.getElementById('modal-badge');
+      const milestone = document.getElementById('modal-milestone');
+      const localNotice = document.getElementById('local-file-notice');
+      const ytTopLink = document.getElementById('modal-yt-direct-top');
+      const externalBtn = document.getElementById('modal-external-btn');
+
+      if (project.type === 'long') {
+        badge.textContent = 'Long-Form Edit (16:9)';
+        badge.className = 'text-[11px] font-bold uppercase tracking-wider text-violet-400';
+      } else if (project.type === 'invite') {
+        badge.textContent = 'Online Invitation — E-Card';
+        badge.className = 'text-[11px] font-bold uppercase tracking-wider text-amber-400';
+      } else {
+        badge.textContent = 'Short-Form Edit (9:16)';
+        badge.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-400';
+      }
+
+      if (project.highlight) {
+        milestone.classList.remove('hidden');
+      } else {
+        milestone.classList.add('hidden');
+      }
+
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-desc').textContent = project.description;
+      document.getElementById('modal-tags').innerHTML = project.tags.map(t =>
+        `<span class="text-xs px-2.5 py-1 rounded-lg bg-white/5 text-zinc-300 border border-white/10">${t}</span>`
+      ).join('');
+
+      const waMsg = `Hi Areeba (TECH AREEBA)! I loved your edit "${project.title}" and would like to get a similar video created.`;
+      document.getElementById('modal-wa-btn').href = buildWhatsAppUrl(waMsg);
+
+      const ytId = getYouTubeId(project.videoUrl);
+      const driveId = getDriveId(project.videoUrl);
+      const aspectClass = project.type === 'long' ? 'aspect-video w-full' : 'aspect-[9/16] h-[68vh] max-h-[620px] mx-auto';
+
+      localNotice.classList.add('hidden');
+      externalBtn.classList.add('hidden');
+
+      if (ytId) {
+        const watchUrl = `https://www.youtube.com/watch?v=${ytId}`;
+        externalBtn.href = watchUrl;
+        externalBtn.classList.remove('hidden');
+        ytTopLink.href = watchUrl;
+
+        if (window.location.protocol === 'file:') {
+          localNotice.classList.remove('hidden');
+        }
+
+        const originParam = (window.location.protocol.startsWith('http') && window.location.origin)
+          ? `&origin=${encodeURIComponent(window.location.origin)}`
+          : '';
+        const embedSrc = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1${originParam}`;
+
+        playerWrap.innerHTML = `<iframe class="${aspectClass}" src="${embedSrc}" title="${project.title}" frameborder="0" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      } else if (driveId) {
+        playerWrap.innerHTML = `<iframe class="${aspectClass}" src="https://drive.google.com/file/d/${driveId}/preview" allow="autoplay; fullscreen" allowfullscreen frameborder="0"></iframe>`;
+      } else {
+        playerWrap.innerHTML = `<video class="${aspectClass}" src="${project.videoUrl}" controls autoplay playsinline></video>`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('video-modal');
+      document.getElementById('modal-player-wrap').innerHTML = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('video-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'video-modal') closeVideoModal();
+    });
+
+    function sendBriefToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const format = document.getElementById('edit-format').value;
+      const notes = document.getElementById('project-notes').value.trim();
+
+      const msg = `Hi Areeba (TECH AREEBA)! I'd like to book a video edit.
+
+• Name/Brand: ${name}
+• Format: ${format}${notes ? `
+• Project Details: ${notes}` : ''}
+
+Let's discuss!`;
+      window.open(buildWhatsAppUrl(msg), '_blank', 'noopener');
+    }
+
+    renderPortfolio();
+  </script>
+</body>
+</html>
